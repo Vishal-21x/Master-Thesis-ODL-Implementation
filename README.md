@@ -40,11 +40,18 @@ ADMM is conceptually similar but requires solving a linear system at each step �
 # What the proximal operators actually compute?
 Both proximal operators in our problem have closed-form solutions — there's no inner loop, no iteration inside the iteration. Each step is cheap and exact.
 
-<img width="1420" height="139" alt="image" src="https://github.com/user-attachments/assets/f851e9eb-6f34-48f8-8f84-3b45fa75545c" />
+### Proximal of f — data term
+
+prox(u)  =  (u + τ^(1/(p−1)) · v)  /  (1 + τ^(1/(p−1)))    then  × Z
+<img width="1041" height="56" alt="image" src="https://github.com/user-attachments/assets/9d585905-0be2-4211-b878-9df7da985516" />
+
 
 Pulls u toward v, weighted by step size τ. The Z multiplication hard-zeros anything outside domain [−1,1]². This is the boundary condition.
 
-<img width="934" height="131" alt="image" src="https://github.com/user-attachments/assets/2fde2fc5-998d-462a-bd53-4f9c5a887efa" />
+### Proximal of g* — dual / regularization term
+prox(ζ)  =  ζ  /  (1 + 1 / (τ_reg · σ^(1−p)))
+<img width="700" height="56" alt="image" src="https://github.com/user-attachments/assets/2e7f2fc5-1c7f-4459-9fb8-f2731d75b7dd" />
+
 
 A simple pointwise scaling on the gradient field ζ. Acts on every pixel independently — embarrassingly parallel, scales to any image size.
 
